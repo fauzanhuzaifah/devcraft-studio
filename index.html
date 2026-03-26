@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevCraft Studio | Professional Web Development Services</title>
+  <meta name="description" content="Tim profesional pengembang web yang menghadirkan solusi digital berkualitas tinggi untuk bisnis Anda"/>
+  <meta property="og:title" content="DevCraft Studio | Professional Web Development">
+  <meta property="og:description" content="Solusi digital berkualitas tinggi untuk bisnis Anda.">
+  <meta property="og:image" content="URL_PREVIEW_GAMBAR_ANDA">
+  <meta property="og:url" content="https://boisterous-muffin-65b016.netlify.app/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- PERBAIKAN LIGHT MODE --- */
+    
+    /* 1. Variabel untuk Light Mode (Default) */
+    :root {
+      --bg: #f8fafc;            /* Latar belakang putih keabu-abuan */
+      --bg-secondary: #e2e8f0;  /* Latar belakang sekunder */
+      --fg: #0f172a;            /* Teks hitam */
+      --fg-muted: #64748b;      /* Teks abu-abu */
+      --accent: #059669;        /* Warna aksen (hijau lebih gelap agar kontras) */
+      --accent-secondary: #0284c7; 
+      --accent-tertiary: #d97706;
+      --card: rgba(255, 255, 255, 0.9); /* Card putih transparan */
+      --border: rgba(0, 0, 0, 0.08);    /* Border gelap tipis */
+      --glow: rgba(5, 150, 105, 0.15);
+      --nav-bg: rgba(248, 250, 252, 0.8);
+    }
+
+    /* 2. Variabel untuk Dark Mode (Aktif jika ada class 'dark') */
+    .dark {
+      --bg: #0a0f1a;
+      --bg-secondary: #111827;
+      --fg: #80868c;
+      --fg-muted: #94a3b8;
+      --accent: #00d9a5;
+      --accent-secondary: #0ea5e9;
+      --accent-tertiary: #f59e0b;
+      --card: rgba(17, 24, 39, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --glow: rgba(0, 217, 165, 0.15);
+      --nav-bg: rgba(10, 15, 26, 0.8);
+    }
+
+    /* Reset & Base (Tetap sama) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg); /* Menggunakan variabel */
+      color: var(--fg);            /* Menggunakan variabel */
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease; /* Animasi transisi halus */
+    }
+
+    /* Tambahan: Sesuaikan Grid Background untuk Light Mode */
+    .bg-grid {
+      background-image: 
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), /* Grid gelap tipis untuk light mode */
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    }
+    
+    /* Kembalikan grid ke putih/transparent untuk Dark Mode */
+    .dark .bg-grid {
+       background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    }
+
+    /* h1, h2, h3, .container, dll... (Sisa kode CSS Anda tetap di bawah ini) */
+    h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    
+    /* ... SISA CSS ANDA YANG LAIN TETAP SAMPAI AKHIR ... */
+    
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 50%, var(--accent-tertiary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+    }
+
+    /* Button Styles */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      color: var(--bg);
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -12px var(--glow); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      font-weight: 500;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      transition: all 0.3s;
+    }
+
+    nav.scrolled {
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link {
+      color: var(--fg-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover { color: var(--fg); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 5rem;
+    }
+
+    /* Animated Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .bg-glow-1 {
+      top: -200px;
+      right: -100px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-glow-2 {
+      bottom: -200px;
+      left: -100px;
+      background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Project Cards */
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 30%, var(--accent) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .project-card:hover::before { opacity: 1; }
+    .project-card:hover { transform: translateY(-8px); }
+
+    /* Tech Badge */
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(0, 217, 165, 0.1);
+      border: 1px solid rgba(0, 217, 165, 0.2);
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--accent);
+      transition: all 0.3s;
+    }
+
+    .tech-badge:hover {
+      background: rgba(0, 217, 165, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* Service Cards */
+    .service-card {
+      position: relative;
+      padding: 2rem;
+      transition: all 0.4s;
+    }
+
+    .service-card .icon-wrapper {
+      width: 4rem;
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover .icon-wrapper { transform: scale(1.1) rotate(5deg); }
+
+    /* Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* WhatsApp Float Button */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: wa-pulse 2s infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+    }
+
+    .wa-float .wa-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      animation: wa-bounce 1s infinite;
+    }
+
+    .wa-float .wa-text {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .wa-float .wa-text { display: inline; }
+    }
+
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4), 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+
+    @keyframes wa-bounce {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { 
+      background: linear-gradient(var(--accent), var(--accent-secondary)); 
+      border-radius: 4px; 
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      z-index: 200;
+      transition: right 0.3s;
+      padding: 2rem;
+    }
+
+    .mobile-menu.active { right: 0; }
+
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 150;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding-top: 6rem; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      *:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div id="particles"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 4rem;">
+        <a href="#" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+          <div style="width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--bg);">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem;" class="gradient-text">DevCraft Studio</span>
+        </a>
+        
+        <div style="display: none; gap: 2.5rem;" class="desktop-nav">
+          <a href="#services" class="nav-link">Layanan</a>
+          <a href="#projects" class="nav-link">Portfolio</a>
+          <a href="#process" class="nav-link">Proses</a>
+          <a href="#contact" class="nav-link">Kontak</a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <button id="themeToggle" style="padding: 0.5rem; background: transparent; border: none; cursor: pointer; color: var(--fg-muted);" aria-label="Toggle theme">
+            <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button id="mobileMenuBtn" class="desktop-nav" style="padding: 0.5rem; background: transparent; border: none; cursor: pointer; color: var(--fg);" aria-label="Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button id="closeMobileMenu" style="position: absolute; top: 1rem; right: 1rem; padding: 0.5rem; background: transparent; border: none; cursor: pointer; color: var(--fg);">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div style="margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem;">
+      <a href="#services" class="nav-link" style="font-size: 1.25rem;">Layanan</a>
+      <a href="#projects" class="nav-link" style="font-size: 1.25rem;">Portfolio</a>
+      <a href="#process" class="nav-link" style="font-size: 1.25rem;">Proses</a>
+      <a href="#contact" class="nav-link" style="font-size: 1.25rem;">Kontak</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div style="max-width: 900px;">
+        <div class="reveal" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; background: rgba(0, 217, 165, 0.1); border: 1px solid rgba(0, 217, 165, 0.2); border-radius: 3rem; margin-bottom: 2rem;">
+          <span style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite;"></span>
+          <span style="font-size: 0.875rem; color: var(--accent);">Menerima Proyek Baru</span>
+        </div>
+        
+        <h1 class="reveal reveal-delay-1" style="font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;">
+          Tim Profesional untuk<br>
+          <span class="gradient-text">Solusi Digital Anda</span>
+        </h1>
+        
+        <p class="reveal reveal-delay-2" style="font-size: 1.25rem; color: var(--fg-muted); max-width: 700px; margin-bottom: 2.5rem;">
+          DevCraft Studio adalah tim pengembang web berpengalaman yang berdedikasi menciptakan website dan aplikasi web berkualitas tinggi. Kami mengubah visi bisnis Anda menjadi pengalaman digital yang memukau.
+        </p>
+        
+        <div class="reveal reveal-delay-3" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <a href="#contact" class="btn-primary"><span>Konsultasi Gratis</span></a>
+          <a href="#projects" class="btn-secondary">Lihat Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" style="padding: 6rem 0;">
+    <div class="container">
+      <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
+        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(14, 165, 233, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent-secondary); margin-bottom: 1rem;">Layanan Kami</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+          Solusi Lengkap untuk <span class="gradient-text">Kebutuhan Digital</span>
+        </h2>
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;">
+          Dari konsep hingga deployment, tim kami menyediakan layanan end-to-end untuk memastikan kesuksesan proyek Anda.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div class="glass-card service-card reveal reveal-delay-1">
+          <div class="icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--bg);">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Website Company Profile</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;">Website profesional yang meningkatkan kredibilitas bisnis Anda dengan desain modern dan responsif.</p>
+        </div>
+
+        <div class="glass-card service-card reveal reveal-delay-2">
+          <div class="icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--bg);">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">E-Commerce & Toko Online</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;">Platform jual-beli online lengkap dengan sistem pembayaran, manajemen produk, dan dashboard admin.</p>
+        </div>
+
+        <div class="glass-card service-card reveal reveal-delay-3">
+          <div class="icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--bg);">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Web Application</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;">Aplikasi web custom sesuai kebutuhan bisnis: sistem inventori, CRM, booking system, dan lainnya.</p>
+        </div>
+
+        <div class="glass-card service-card reveal reveal-delay-4">
+          <div class="icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--bg);">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Optimasi & Maintenance</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;">Layanan optimasi performa, SEO, dan pemeliharaan berkala untuk menjaga website tetap optimal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" style="padding: 6rem 0; background: linear-gradient(180deg, transparent, rgba(0, 217, 165, 0.02), transparent);">
+    <div class="container">
+      <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
+        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(0, 217, 165, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent); margin-bottom: 1rem;">Portfolio</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+          Proyek <span class="gradient-text">Terbaru</span>
+        </h2>
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;">
+          Beberapa proyek pilihan yang telah kami kerjakan bersama klien.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <!-- Project 1 -->
+        <div class="glass-card project-card reveal reveal-delay-1">
+          <div style="position: relative; height: 200px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 1rem; overflow: hidden; margin: 1rem;">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--accent); opacity: 0.8;">
+                <path d="M3 6h18M9 12h6M6 18h12"></path>
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              </svg>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;">FoodPOS System</span>
+            </div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: var(--accent); border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: var(--bg);">Live</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">FoodPOS - Sistem Kasir Restoran</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Aplikasi Point of Sale modern untuk restoran dengan fitur manajemen meja, pesanan real-time, dan laporan penjualan.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Tailwind</span>
+              <span class="tech-badge">Netlify</span>
+            </div>
+            <a href="https://symphonious-entremet-560f26.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Live Demo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card project-card reveal reveal-delay-2">
+          <div style="position: relative; height: 200px; background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%); border-radius: 1rem; overflow: hidden; margin: 1rem;">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--accent-secondary); opacity: 0.8;">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;">E-Commerce Platform</span>
+            </div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: var(--accent-secondary); border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;">Vercel</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Toko Online - E-Commerce</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Platform e-commerce lengkap dengan katalog produk, keranjang belanja, dan sistem checkout yang seamless.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <span class="tech-badge" style="background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.2); color: var(--accent-secondary);">React</span>
+              <span class="tech-badge" style="background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.2); color: var(--accent-secondary);">Vite</span>
+              <span class="tech-badge" style="background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.2); color: var(--accent-secondary);">Vercel</span>
+            </div>
+            <a href="https://toko-online-swart.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, var(--accent-secondary) 0%, #0284c7 100%);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Live Demo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-card project-card reveal reveal-delay-3">
+          <div style="position: relative; height: 200px; background: linear-gradient(135deg, #0a1612 0%, #0d2818 100%); border-radius: 1rem; overflow: hidden; margin: 1rem;">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: #22c55e; opacity: 0.8;">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+              </svg>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;">Natural8 Brand</span>
+            </div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: #22c55e; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;">Nature</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Natural8 - Brand Website</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Website company profile dengan tema natural untuk brand produk organik, menampilkan keindahan alam dan keberlanjutan.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <span class="tech-badge" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: #22c55e;">Tailwind</span>
+              <span class="tech-badge" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: #22c55e;">Responsive</span>
+              <span class="tech-badge" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: #22c55e;">Netlify</span>
+            </div>
+            <a href="https://natural8.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Live Demo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="glass-card project-card reveal reveal-delay-4">
+          <div style="position: relative; height: 200px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); border-radius: 1rem; overflow: hidden; margin: 1rem;">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: #a78bfa; opacity: 0.8;">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                <line x1="7" y1="2" x2="7" y2="22"></line>
+                <line x1="17" y1="2" x2="17" y2="22"></line>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+              </svg>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;">Creative Web App</span>
+            </div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: #a78bfa; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;">Creative</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Steady Mermaid - Creative App</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Aplikasi web kreatif dengan interface modern dan interaktivitas yang memukau, menunjukkan kemampuan teknis tim.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <span class="tech-badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.2); color: #a78bfa;">React</span>
+              <span class="tech-badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.2); color: #a78bfa;">Vite</span>
+              <span class="tech-badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.2); color: #a78bfa;">CI/CD</span>
+            </div>
+            <a href="https://steady-mermaid-ec01a8.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Live Demo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Metrics -->
+      <div class="glass-card reveal" style="margin-top: 3rem; padding: 2rem;">
+        <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; text-align: center;">Standar Kualitas Kami</h3>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+          <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
+            <div style="font-size: 2rem; font-weight: 700; color: #22c55e;">95+</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;">Lighthouse Score</div>
+          </div>
+          <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
+            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-secondary);">&lt;2s</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;">Load Time</div>
+          </div>
+          <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
+            <div style="font-size: 2rem; font-weight: 700; color: var(--accent);">100%</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;">Responsive</div>
+          </div>
+          <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
+            <div style="font-size: 2rem; font-weight: 700; color: #f59e0b;">A+</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;">SEO Score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process" style="padding: 6rem 0;">
+    <div class="container">
+      <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
+        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(245, 158, 11, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent-tertiary); margin-bottom: 1rem;">Proses Kerja</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+          Bagaimana Kami <span class="gradient-text">Bekerja</span>
+        </h2>
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;">
+          Metodologi terstruktur untuk memastikan setiap proyek berjalan lancar dan tepat waktu.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+        <div class="reveal reveal-delay-1" style="position: relative; padding: 2rem;">
+          <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">1</div>
+          <div style="margin-top: 2rem;">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Konsultasi</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;">Diskusi mendalam untuk memahami kebutuhan, tujuan, dan ekspektasi proyek Anda.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2" style="position: relative; padding: 2rem;">
+          <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-tertiary) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">2</div>
+          <div style="margin-top: 2rem;">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Perencanaan</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;">Penyusunan wireframe, desain UI/UX, dan roadmap pengembangan yang detail.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3" style="position: relative; padding: 2rem;">
+          <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent-tertiary) 0%, var(--accent) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">3</div>
+          <div style="margin-top: 2rem;">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Development</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;">Proses pengembangan iteratif dengan update progress berkala kepada klien.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-4" style="position: relative; padding: 2rem;">
+          <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-tertiary) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">4</div>
+          <div style="margin-top: 2rem;">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Launch & Support</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;">Deployment ke production, training, dan dukungan pasca-launch yang berkelanjutan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" style="padding: 6rem 0;">
+    <div class="container">
+      <div class="glass-card reveal" style="padding: 3rem; text-align: center;">
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+          Siap Memulai <span class="gradient-text">Proyek Anda?</span>
+        </h2>
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto 2rem;">
+          Hubungi tim kami untuk konsultasi gratis. Kami siap membantu mewujudkan visi digital bisnis Anda.
+        </p>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem;">
+          <a href="https://github.com/fauzanhuzaifah" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48c-1.37-.38-2.84-.38-4.21 0C9.27.65 8.09 1 8.09 1A5.07 5.07 0 0 0 8 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 12 18.13V22"></path>
+            </svg>
+            GitHub
+          </a>
+        </div>
+
+        <button onclick="copyEmail()" class="btn-primary" style="font-size: 1rem;">
+          <span style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Salin Email
+          </span>
+        </button>
+        <p id="copyFeedback" style="font-size: 0.875rem; color: var(--accent); margin-top: 1rem; opacity: 0; transition: opacity 0.3s;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding: 3rem 0;">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div style="width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--bg);">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700;" class="gradient-text">DevCraft Studio</span>
+        </div>
+        <p style="color: var(--fg-muted); font-size: 0.875rem;">2025 DevCraft Studio. Crafted with dedication.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/6281321225817?text=Halo%20DevCraft%20Studio%2C%20saya%20ingin%20konsultasi%20tentang%20proyek%20web." target="_blank" rel="noopener noreferrer" rel="noopener noreferrer"class="wa-float" aria-label="Chat via WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="wa-text">Chat Sekarang</span>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" style="position: fixed; bottom: 6rem; right: 2rem; padding: 1rem 1.5rem; background: var(--card); border: 1px solid var(--accent); border-radius: 0.75rem; transform: translateY(20px); opacity: 0; transition: all 0.3s; z-index: 1000;">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span id="toastMessage">Email berhasil disalin!</span>
+    </div>
+  </div>
+
+  <script>
+    // Initialize variables first
+    const navbar = document.getElementById('navbar');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const closeMobileMenu = document.getElementById('closeMobileMenu');
+    
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Theme toggle
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.documentElement.classList.remove('dark');
+      themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+    }
+
+    // Gunakan fungsi toggle yang lebih ringkas
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  
+  // Update Icon secara dinamis
+  themeIcon.innerHTML = isDark 
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' // Moon
+    : '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'; // Sun
+});
+
+    // Mobile menu
+    function openMobileMenu() {
+      mobileMenu.classList.add('active');
+      mobileOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenuFn() {
+      mobileMenu.classList.remove('active');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+    }
+    if (closeMobileMenu) {
+      closeMobileMenu.addEventListener('click', closeMobileMenuFn);
+    }
+    if (mobileOverlay) {
+      mobileOverlay.addEventListener('click', closeMobileMenuFn);
+    }
+
+    // Close mobile menu on nav link click
+    document.querySelectorAll('.mobile-menu .nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenuFn);
+    });
+
+    // Copy email
+    function copyEmail() {
+      const email = 'fauzan@unimal.ac.id';
+      navigator.clipboard.writeText(email).then(() => {
+        const feedback = document.getElementById('copyFeedback');
+        const toast = document.getElementById('toast');
+        
+        feedback.textContent = 'Email berhasil disalin!';
+        feedback.style.opacity = '1';
+        
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+        
+        setTimeout(() => {
+          feedback.style.opacity = '0';
+          toast.style.transform = 'translateY(20px)';
+          toast.style.opacity = '0';
+        }, 3000);
+      });
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 20;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = Math.random() * 100 + 'vh';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.opacity = Math.max(0.1, Math.random() * 0.5);
+        
+        const size = Math.max(2, Math.random() * 4);
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        container.appendChild(particle);
+        
+        // Animate particle
+        animateParticle(particle);
+      }
+    }
+
+    function animateParticle(particle) {
+      const duration = 15000 + Math.random() * 20000;
+      const startX = parseFloat(particle.style.left);
+      const startY = parseFloat(particle.style.top);
+      const endX = startX + (Math.random() - 0.5) * 30;
+      const endY = startY + (Math.random() - 0.5) * 30;
+      
+      particle.animate([
+        { transform: 'translate(0, 0)', opacity: parseFloat(particle.style.opacity) },
+        { transform: `translate(${endX - startX}vw, ${endY - startY}vh)`, opacity: parseFloat(particle.style.opacity) * 0.5 }
+      ], {
+        duration: duration,
+        iterations: Infinity,
+        direction: 'alternate',
+        easing: 'ease-in-out'
+      });
+    }
+
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!prefersReducedMotion.matches) {
+      createParticles();
+    }
+
+    // Handle responsive nav
+    const navLinks = document.querySelector('.desktop-nav');
+    function handleNavResponsive() {
+      if (window.innerWidth >= 768 && navLinks) {
+        navLinks.style.display = 'flex';
+        navLinks.style.gap = '2.5rem';
+      } else if (navLinks) {
+        navLinks.style.display = 'none';
+      }
+    }
+
+    handleNavResponsive();
+    window.addEventListener('resize', handleNavResponsive);
+  </script>
+</body>
+</html>
