@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DevCraft Studio | Professional Web Development Services</title>
+  <title>DevCraft Studio | Jasa Pembuatan Website Profesional</title>
   <meta name="description" content="Tim profesional pengembang web yang menghadirkan solusi digital berkualitas tinggi untuk bisnis Anda"/>
-  <meta property="og:title" content="DevCraft Studio | Professional Web Development">
-  <meta property="og:description" content="Solusi digital berkualitas tinggi untuk bisnis Anda.">
+  <meta property="og:title" content="DevCraft Studio | Jasa Pembuatan Website Profesional"/>
+  <meta property="og:description" content="Solusi digital berkualitas tinggi untuk bisnis Anda"/>
   <meta property="og:image" content="URL_PREVIEW_GAMBAR_ANDA">
   <meta property="og:url" content="https://boisterous-muffin-65b016.netlify.app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -326,6 +326,70 @@
     .reveal-delay-3 { transition-delay: 0.3s; }
     .reveal-delay-4 { transition-delay: 0.4s; }
 
+    /* Language Switcher */
+    .lang-switcher-float {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+
+    .dark .lang-switcher-float {
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    }
+
+    .lang-switcher-float:hover {
+      transform: translateY(-3px);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--fg-muted);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: none;
+      line-height: 1;
+      min-width: 3.25rem;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      color: white;
+      box-shadow: 0 4px 10px -2px var(--glow);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 640px) {
+      .lang-switcher-float {
+        left: 1rem;
+        bottom: 1rem;
+        padding: 0.25rem;
+      }
+      .lang-btn {
+        padding: 0.55rem 0.85rem;
+        min-width: 3rem;
+      }
+    }
+
     /* WhatsApp Float Button */
     .wa-float {
       position: fixed;
@@ -443,25 +507,31 @@
   <div class="bg-glow bg-glow-2"></div>
   <div id="particles"></div>
 
+  <!-- Language Switcher -->
+  <div class="lang-switcher-float">
+    <button class="lang-btn" data-lang="id" type="button" aria-label="Bahasa Indonesia">ID</button>
+    <button class="lang-btn" data-lang="en" type="button" aria-label="English">EN</button>
+  </div>
+
   <!-- Navigation -->
   <nav id="navbar">
     <div class="container">
       <div style="display: flex; align-items: center; justify-content: space-between; height: 4rem;">
         <a href="#" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
           <div style="width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--bg);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--bg);">
               <polyline points="16 18 22 12 16 6"></polyline>
               <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
           </div>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem;" class="gradient-text">DevCraft Studio</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700;" class="gradient-text">DevCraft Studio</span>
         </a>
         
         <div style="display: none; gap: 2.5rem;" class="desktop-nav">
-          <a href="#services" class="nav-link">Layanan</a>
-          <a href="#projects" class="nav-link">Portfolio</a>
-          <a href="#process" class="nav-link">Proses</a>
-          <a href="#contact" class="nav-link">Kontak</a>
+          <a href="#services" class="nav-link" data-lang-key="nav_services">Layanan</a>
+          <a href="#projects" class="nav-link" data-lang-key="nav_portfolio">Portfolio</a>
+          <a href="#process" class="nav-link" data-lang-key="nav_process">Proses</a>
+          <a href="#contact" class="nav-link" data-lang-key="nav_contact">Kontak</a>
         </div>
 
         <div style="display: flex; align-items: center; gap: 1rem;">
@@ -492,10 +562,10 @@
       </svg>
     </button>
     <div style="margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem;">
-      <a href="#services" class="nav-link" style="font-size: 1.25rem;">Layanan</a>
-      <a href="#projects" class="nav-link" style="font-size: 1.25rem;">Portfolio</a>
-      <a href="#process" class="nav-link" style="font-size: 1.25rem;">Proses</a>
-      <a href="#contact" class="nav-link" style="font-size: 1.25rem;">Kontak</a>
+      <a href="#services" class="nav-link" style="font-size: 1.25rem;" data-lang-key="nav_services">Layanan</a>
+      <a href="#projects" class="nav-link" style="font-size: 1.25rem;" data-lang-key="nav_portfolio">Portfolio</a>
+      <a href="#process" class="nav-link" style="font-size: 1.25rem;" data-lang-key="nav_process">Proses</a>
+      <a href="#contact" class="nav-link" style="font-size: 1.25rem;" data-lang-key="nav_contact">Kontak</a>
     </div>
   </div>
 
@@ -505,21 +575,21 @@
       <div style="max-width: 900px;">
         <div class="reveal" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; background: rgba(0, 217, 165, 0.1); border: 1px solid rgba(0, 217, 165, 0.2); border-radius: 3rem; margin-bottom: 2rem;">
           <span style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite;"></span>
-          <span style="font-size: 0.875rem; color: var(--accent);">Menerima Proyek Baru</span>
+                    <span style="font-size: 0.875rem; color: var(--accent);" data-lang-key="status_badge">Menerima Proyek Baru</span>
         </div>
         
-        <h1 class="reveal reveal-delay-1" style="font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;">
+        <h1 class="reveal reveal-delay-1" style="font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;" data-lang-key="hero_title">
           Tim Profesional untuk<br>
           <span class="gradient-text">Solusi Digital Anda</span>
         </h1>
         
-        <p class="reveal reveal-delay-2" style="font-size: 1.25rem; color: var(--fg-muted); max-width: 700px; margin-bottom: 2.5rem;">
+        <p class="reveal reveal-delay-2" style="font-size: 1.25rem; color: var(--fg-muted); max-width: 700px; margin-bottom: 2.5rem;" data-lang-key="hero_p">
           DevCraft Studio adalah tim pengembang web berpengalaman yang berdedikasi menciptakan website dan aplikasi web berkualitas tinggi. Kami mengubah visi bisnis Anda menjadi pengalaman digital yang memukau.
         </p>
         
         <div class="reveal reveal-delay-3" style="display: flex; flex-wrap: wrap; gap: 1rem;">
-          <a href="#contact" class="btn-primary"><span>Konsultasi Gratis</span></a>
-          <a href="#projects" class="btn-secondary">Lihat Portfolio</a>
+          <a href="#contact" class="btn-primary"><span data-lang-key="hero_btn_1">Konsultasi Gratis</span></a>
+                    <a href="#projects" class="btn-secondary" data-lang-key="hero_btn_2">Lihat Portfolio</a>
         </div>
       </div>
     </div>
@@ -529,11 +599,11 @@
   <section id="services" style="padding: 6rem 0;">
     <div class="container">
       <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
-        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(14, 165, 233, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent-secondary); margin-bottom: 1rem;">Layanan Kami</span>
-        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(14, 165, 233, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent-secondary); margin-bottom: 1rem;" data-lang-key="services_tag">Layanan Kami</span>
+                <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;" data-lang-key="services_title">
           Solusi Lengkap untuk <span class="gradient-text">Kebutuhan Digital</span>
         </h2>
-        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;">
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;" data-lang-key="services_p">
           Dari konsep hingga deployment, tim kami menyediakan layanan end-to-end untuk memastikan kesuksesan proyek Anda.
         </p>
       </div>
@@ -547,8 +617,8 @@
               <line x1="9" y1="21" x2="9" y2="9"></line>
             </svg>
           </div>
-          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Website Company Profile</h3>
-          <p style="color: var(--fg-muted); font-size: 0.95rem;">Website profesional yang meningkatkan kredibilitas bisnis Anda dengan desain modern dan responsif.</p>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;" data-lang-key="service_1_title">Website Company Profile</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="service_1_p">Website profesional yang meningkatkan kredibilitas bisnis Anda dengan desain modern dan responsif.</p>
         </div>
 
         <div class="glass-card service-card reveal reveal-delay-2">
@@ -559,8 +629,8 @@
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
           </div>
-          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">E-Commerce & Toko Online</h3>
-          <p style="color: var(--fg-muted); font-size: 0.95rem;">Platform jual-beli online lengkap dengan sistem pembayaran, manajemen produk, dan dashboard admin.</p>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;" data-lang-key="service_2_title">E-Commerce & Toko Online</h3>
+                    <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="service_2_p">Platform jual-beli online lengkap dengan katalog produk, keranjang belanja, dan sistem checkout yang seamless.</p>
         </div>
 
         <div class="glass-card service-card reveal reveal-delay-3">
@@ -572,8 +642,8 @@
               <circle cx="11" cy="11" r="2"></circle>
             </svg>
           </div>
-          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Web Application</h3>
-          <p style="color: var(--fg-muted); font-size: 0.95rem;">Aplikasi web custom sesuai kebutuhan bisnis: sistem inventori, CRM, booking system, dan lainnya.</p>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;" data-lang-key="service_3_title">Web Application</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="service_3_p">Aplikasi web custom sesuai kebutuhan bisnis: sistem inventori, CRM, booking system, dan lainnya.</p>
         </div>
 
         <div class="glass-card service-card reveal reveal-delay-4">
@@ -583,8 +653,8 @@
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
-          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Optimasi & Maintenance</h3>
-          <p style="color: var(--fg-muted); font-size: 0.95rem;">Layanan optimasi performa, SEO, dan pemeliharaan berkala untuk menjaga website tetap optimal.</p>
+          <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;" data-lang-key="service_4_title">Optimasi & Maintenance</h3>
+          <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="service_4_p">Layanan optimasi performa, SEO, dan pemeliharaan berkala untuk menjaga website tetap optimal.</p>
         </div>
       </div>
     </div>
@@ -594,11 +664,11 @@
   <section id="projects" style="padding: 6rem 0; background: linear-gradient(180deg, transparent, rgba(0, 217, 165, 0.02), transparent);">
     <div class="container">
       <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
-        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(0, 217, 165, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent); margin-bottom: 1rem;">Portfolio</span>
-        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(0, 217, 165, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent); margin-bottom: 1rem;" data-lang-key="projects_tag">Portfolio</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;" data-lang-key="projects_title">
           Proyek <span class="gradient-text">Terbaru</span>
         </h2>
-        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;">
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;" data-lang-key="projects_p">
           Beberapa proyek pilihan yang telah kami kerjakan bersama klien.
         </p>
       </div>
@@ -612,13 +682,13 @@
                 <path d="M3 6h18M9 12h6M6 18h12"></path>
                 <rect x="4" y="4" width="16" height="16" rx="2"></rect>
               </svg>
-              <span style="color: var(--fg-muted); font-size: 0.875rem;">FoodPOS System</span>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="project_caption_foodpos">FoodPOS System</span>
             </div>
-            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: var(--accent); border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: var(--bg);">Live</div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: var(--accent); border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: var(--bg);" data-lang-key="project_badge_live">Live</div>
           </div>
           <div style="padding: 1.5rem;">
-            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">FoodPOS - Sistem Kasir Restoran</h3>
-            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Aplikasi Point of Sale modern untuk restoran dengan fitur manajemen meja, pesanan real-time, dan laporan penjualan.</p>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="project_foodpos_title">FoodPOS - Sistem Kasir Restoran</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;" data-lang-key="project_foodpos_p">Aplikasi Point of Sale modern untuk restoran dengan fitur manajemen meja, pesanan real-time, dan laporan penjualan.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
               <span class="tech-badge">React</span>
               <span class="tech-badge">Tailwind</span>
@@ -630,7 +700,7 @@
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-              <span>Live Demo</span>
+              <span data-lang-key="cta_live_demo">Live Demo</span>
             </a>
           </div>
         </div>
@@ -644,13 +714,13 @@
                 <circle cx="20" cy="21" r="1"></circle>
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
               </svg>
-              <span style="color: var(--fg-muted); font-size: 0.875rem;">E-Commerce Platform</span>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="project_caption_ecommerce">E-Commerce Platform</span>
             </div>
             <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: var(--accent-secondary); border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;">Vercel</div>
           </div>
           <div style="padding: 1.5rem;">
-            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Toko Online - E-Commerce</h3>
-            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Platform e-commerce lengkap dengan katalog produk, keranjang belanja, dan sistem checkout yang seamless.</p>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="project_store_title">Toko Online - E-Commerce</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;" data-lang-key="project_store_p">Platform e-commerce lengkap dengan katalog produk, keranjang belanja, dan sistem checkout yang seamless.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
               <span class="tech-badge" style="background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.2); color: var(--accent-secondary);">React</span>
               <span class="tech-badge" style="background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.2); color: var(--accent-secondary);">Vite</span>
@@ -662,7 +732,7 @@
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-              <span>Live Demo</span>
+              <span data-lang-key="cta_live_demo">Live Demo</span>
             </a>
           </div>
         </div>
@@ -672,27 +742,27 @@
           <div style="position: relative; height: 200px; background: linear-gradient(135deg, #0a1612 0%, #0d2818 100%); border-radius: 1rem; overflow: hidden; margin: 1rem;">
             <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: #22c55e; opacity: 0.8;">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"></path>
               </svg>
-              <span style="color: var(--fg-muted); font-size: 0.875rem;">Natural8 Brand</span>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="project_caption_natural8">Natural8 Brand</span>
             </div>
-            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: #22c55e; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;">Nature</div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: #22c55e; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;" data-lang-key="project_badge_nature">Nature</div>
           </div>
           <div style="padding: 1.5rem;">
-            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Natural8 - Brand Website</h3>
-            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Website company profile dengan tema natural untuk brand produk organik, menampilkan keindahan alam dan keberlanjutan.</p>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="project_natural8_title">Natural8 - Brand Website</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;" data-lang-key="project_natural8_p">Website company profile dengan tema natural untuk brand produk organik, menampilkan keindahan alam dan keberlanjutan.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
               <span class="tech-badge" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: #22c55e;">Tailwind</span>
               <span class="tech-badge" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: #22c55e;">Responsive</span>
               <span class="tech-badge" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: #22c55e;">Netlify</span>
             </div>
-            <a href="https://fauzanhuzaifah.github.io/landing/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+            <a href="https://fauzanhuzaifah.github.io/toko/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-              <span>Live Demo</span>
+              <span data-lang-key="cta_live_demo">Live Demo</span>
             </a>
           </div>
         </div>
@@ -707,25 +777,25 @@
                 <line x1="17" y1="2" x2="17" y2="22"></line>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
               </svg>
-              <span style="color: var(--fg-muted); font-size: 0.875rem;">Creative Web App</span>
+              <span style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="project_caption_creative">Creative Web App</span>
             </div>
-            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: #a78bfa; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;">Creative</div>
+            <div style="position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.75rem; background: #a78bfa; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; color: white;" data-lang-key="project_badge_creative">Creative</div>
           </div>
           <div style="padding: 1.5rem;">
-            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Steady Mermaid - Creative App</h3>
-            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;">Aplikasi web kreatif dengan interface modern dan interaktivitas yang memukau, menunjukkan kemampuan teknis tim.</p>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="project_creative_title">Steady Mermaid - Creative App</h3>
+            <p style="color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 1rem;" data-lang-key="project_creative_p">Aplikasi web kreatif dengan interface modern dan interaktivitas yang memukau, menunjukkan kemampuan teknis tim.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
               <span class="tech-badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.2); color: #a78bfa;">React</span>
               <span class="tech-badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.2); color: #a78bfa;">Vite</span>
               <span class="tech-badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.2); color: #a78bfa;">CI/CD</span>
             </div>
-            <a href="https://fauzanhuzaifah.github.io/toko/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);">
+            <a href="https://fauzanhuzaifah.github.io/sejuta-hutan/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-              <span>Live Demo</span>
+              <span data-lang-key="cta_live_demo">Live Demo</span>
             </a>
           </div>
         </div>
@@ -733,23 +803,23 @@
 
       <!-- Performance Metrics -->
       <div class="glass-card reveal" style="margin-top: 3rem; padding: 2rem;">
-        <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; text-align: center;">Standar Kualitas Kami</h3>
+        <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; text-align: center;" data-lang-key="quality_title">Standar Kualitas Kami</h3>
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
           <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
             <div style="font-size: 2rem; font-weight: 700; color: #22c55e;">95+</div>
-            <div style="color: var(--fg-muted); font-size: 0.875rem;">Lighthouse Score</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="quality_lighthouse">Lighthouse Score</div>
           </div>
           <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
             <div style="font-size: 2rem; font-weight: 700; color: var(--accent-secondary);">&lt;2s</div>
-            <div style="color: var(--fg-muted); font-size: 0.875rem;">Load Time</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="quality_load">Load Time</div>
           </div>
           <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
             <div style="font-size: 2rem; font-weight: 700; color: var(--accent);">100%</div>
-            <div style="color: var(--fg-muted); font-size: 0.875rem;">Responsive</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="quality_responsive">Responsive</div>
           </div>
           <div style="text-align: center; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 1rem;">
             <div style="font-size: 2rem; font-weight: 700; color: #f59e0b;">A+</div>
-            <div style="color: var(--fg-muted); font-size: 0.875rem;">SEO Score</div>
+            <div style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="quality_seo">SEO Score</div>
           </div>
         </div>
       </div>
@@ -760,11 +830,11 @@
   <section id="process" style="padding: 6rem 0;">
     <div class="container">
       <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
-        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(245, 158, 11, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent-tertiary); margin-bottom: 1rem;">Proses Kerja</span>
-        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+        <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(245, 158, 11, 0.1); border-radius: 3rem; font-size: 0.875rem; color: var(--accent-tertiary); margin-bottom: 1rem;" data-lang-key="process_tag">Proses Kerja</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;" data-lang-key="process_title">
           Bagaimana Kami <span class="gradient-text">Bekerja</span>
         </h2>
-        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;">
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto;" data-lang-key="process_p">
           Metodologi terstruktur untuk memastikan setiap proyek berjalan lancar dan tepat waktu.
         </p>
       </div>
@@ -773,32 +843,32 @@
         <div class="reveal reveal-delay-1" style="position: relative; padding: 2rem;">
           <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">1</div>
           <div style="margin-top: 2rem;">
-            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Konsultasi</h4>
-            <p style="color: var(--fg-muted); font-size: 0.95rem;">Diskusi mendalam untuk memahami kebutuhan, tujuan, dan ekspektasi proyek Anda.</p>
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="process_step1_title">Konsultasi</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="process_step1_p">Diskusi mendalam untuk memahami kebutuhan, tujuan, dan ekspektasi proyek Anda.</p>
           </div>
         </div>
 
         <div class="reveal reveal-delay-2" style="position: relative; padding: 2rem;">
           <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-tertiary) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">2</div>
           <div style="margin-top: 2rem;">
-            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Perencanaan</h4>
-            <p style="color: var(--fg-muted); font-size: 0.95rem;">Penyusunan wireframe, desain UI/UX, dan roadmap pengembangan yang detail.</p>
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="process_step2_title">Perencanaan</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="process_step2_p">Penyusunan wireframe, desain UI/UX, dan roadmap pengembangan yang detail.</p>
           </div>
         </div>
 
         <div class="reveal reveal-delay-3" style="position: relative; padding: 2rem;">
           <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent-tertiary) 0%, var(--accent) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">3</div>
           <div style="margin-top: 2rem;">
-            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Development</h4>
-            <p style="color: var(--fg-muted); font-size: 0.95rem;">Proses pengembangan iteratif dengan update progress berkala kepada klien.</p>
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="process_step3_title">Pengembangan</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="process_step3_p">Proses pengembangan iteratif dengan update progress berkala kepada klien.</p>
           </div>
         </div>
 
         <div class="reveal reveal-delay-4" style="position: relative; padding: 2rem;">
           <div style="position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-tertiary) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg);">4</div>
           <div style="margin-top: 2rem;">
-            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Launch & Support</h4>
-            <p style="color: var(--fg-muted); font-size: 0.95rem;">Deployment ke production, training, dan dukungan pasca-launch yang berkelanjutan.</p>
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;" data-lang-key="process_step4_title">Launch & Support</h4>
+            <p style="color: var(--fg-muted); font-size: 0.95rem;" data-lang-key="process_step4_p">Deployment ke production, training, dan dukungan pasca-launch yang berkelanjutan.</p>
           </div>
         </div>
       </div>
@@ -809,10 +879,10 @@
   <section id="contact" style="padding: 6rem 0;">
     <div class="container">
       <div class="glass-card reveal" style="padding: 3rem; text-align: center;">
-        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;" data-lang-key="contact_title">
           Siap Memulai <span class="gradient-text">Proyek Anda?</span>
         </h2>
-        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto 2rem;">
+        <p style="color: var(--fg-muted); max-width: 600px; margin: 0 auto 2rem;" data-lang-key="contact_p">
           Hubungi tim kami untuk konsultasi gratis. Kami siap membantu mewujudkan visi digital bisnis Anda.
         </p>
         
@@ -831,7 +901,7 @@
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            Salin Email
+            <span data-lang-key="cta_copy_email">Salin Email</span>
           </span>
         </button>
         <p id="copyFeedback" style="font-size: 0.875rem; color: var(--accent); margin-top: 1rem; opacity: 0; transition: opacity 0.3s;"></p>
@@ -852,7 +922,7 @@
           </div>
           <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700;" class="gradient-text">DevCraft Studio</span>
         </div>
-        <p style="color: var(--fg-muted); font-size: 0.875rem;">2025 DevCraft Studio. Crafted with dedication.</p>
+        <p style="color: var(--fg-muted); font-size: 0.875rem;" data-lang-key="footer_text">2025 DevCraft Studio. Crafted with dedication.</p>
       </div>
     </div>
   </footer>
@@ -862,7 +932,7 @@
     <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
-    <span class="wa-text">Chat Sekarang</span>
+    <span class="wa-text" data-lang-key="cta_chat_now">Chat Sekarang</span>
   </a>
 
   <!-- Toast -->
@@ -872,7 +942,7 @@
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
         <polyline points="22 4 12 14.01 9 11.01"></polyline>
       </svg>
-      <span id="toastMessage">Email berhasil disalin!</span>
+      <span id="toastMessage" data-lang-key="toast_email_copied">Email berhasil disalin!</span>
     </div>
   </div>
 
@@ -955,13 +1025,15 @@ themeToggle.addEventListener('click', () => {
     });
 
     // Copy email
-    function copyEmail() {
+     function copyEmail() {
       const email = 'fauzan@unimal.ac.id';
       navigator.clipboard.writeText(email).then(() => {
         const feedback = document.getElementById('copyFeedback');
         const toast = document.getElementById('toast');
+        const currentLang = localStorage.getItem('lang') || document.documentElement.lang || 'id';
+        const message = (translations[currentLang] && translations[currentLang].toast_email_copied) ? translations[currentLang].toast_email_copied : 'Email copied successfully!';
         
-        feedback.textContent = 'Email berhasil disalin!';
+        feedback.textContent = message;
         feedback.style.opacity = '1';
         
         toast.style.transform = 'translateY(0)';
@@ -1048,5 +1120,203 @@ themeToggle.addEventListener('click', () => {
     handleNavResponsive();
     window.addEventListener('resize', handleNavResponsive);
   </script>
+<script>
+const translations = {
+    en: {
+        meta_title: "DevCraft Studio | Professional Web Development Services",
+        meta_description: "Professional web developers delivering high-quality digital solutions for your business.",
+        og_title: "DevCraft Studio | Professional Web Development",
+        og_description: "High-quality digital solutions for your business.",
+        nav_services: "Services",
+        nav_portfolio: "Portfolio",
+        nav_process: "Process",
+        nav_contact: "Contact",
+        status_badge: "Open for New Projects",
+        hero_title: 'Professional Team for<br><span class="gradient-text">Your Digital Solutions</span>',
+        hero_p: "DevCraft Studio is a team of experienced web developers dedicated to creating high-quality websites and web applications. We turn your business vision into a stunning digital experience.",
+        hero_btn_1: "Free Consultation",
+        hero_btn_2: "View Portfolio",
+        services_tag: "Our Services",
+        services_title: 'Complete Solutions for <span class="gradient-text">Your Digital Needs</span>',
+        services_p: "From concept to deployment, our team provides end-to-end services to ensure the success of your project.",
+        service_1_title: "Company Profile Website",
+        service_1_p: "A professional website that enhances your business credibility with a modern and responsive design.",
+        service_2_title: "E-Commerce & Online Store",
+        service_2_p: "A complete online selling platform with payment systems, product management, and an admin dashboard.",
+        service_3_title: "Web Application",
+        service_3_p: "Custom web apps tailored to your business needs: inventory systems, CRM, booking systems, and more.",
+        service_4_title: "Optimization & Maintenance",
+        service_4_p: "Performance optimization, SEO, and ongoing maintenance to keep your website running at its best.",
+        projects_tag: "Featured Portfolio",
+        projects_title: 'Best Works from <span class="gradient-text">Our Studio</span>',
+        projects_p: "Each project is a reflection of our dedication to quality and innovation. Here are some of the works we are proud of.",
+        project_foodpos_title: "FoodPOS - Restaurant POS System",
+        project_foodpos_p: "A modern Point of Sale app for restaurants with table management, real-time orders, and sales reports.",
+        project_store_title: "Online Store - E-Commerce",
+        project_store_p: "A full e-commerce platform with product catalog, cart, and a seamless checkout experience.",
+        project_natural8_title: "Natural8 - Brand Website",
+        project_natural8_p: "A natural-themed company profile website for an organic brand, highlighting nature and sustainability.",
+        project_creative_title: "Steady Mermaid - Creative App",
+        project_creative_p: "A creative web app with a modern interface and engaging interactions that showcases technical capabilities.",
+        cta_live_demo: "Live Demo",
+        quality_title: "Our Quality Standards",
+        quality_lighthouse: "Lighthouse Score",
+        quality_load: "Load Time",
+        quality_responsive: "Responsive",
+        quality_seo: "SEO Score",
+        process_tag: "Our Work Process",
+        process_title: 'How We <span class="gradient-text">Work</span>',
+        process_p: "A structured methodology to ensure every project runs smoothly and on time.",
+        process_step1_title: "Consultation",
+        process_step1_p: "An in-depth discussion to understand your needs, goals, and project expectations.",
+        process_step2_title: "Planning",
+        process_step2_p: "Wireframes, UI/UX design, and a detailed development roadmap.",
+        process_step3_title: "Development",
+        process_step3_p: "Iterative development with regular progress updates and transparent communication.",
+        process_step4_title: "Launch & Support",
+        process_step4_p: "Production deployment, training, and ongoing post-launch support.",
+        contact_tag: "Contact Us",
+        contact_title: 'Ready to Start <span class="gradient-text">Your Project?</span>',
+        contact_p: "Contact our team for a free consultation. We'll help turn your digital vision into reality.",
+        cta_copy_email: "Copy Email",
+        cta_chat_now: "Chat Now",
+        toast_email_copied: "Email copied successfully!",
+        footer_text: "2025 DevCraft Studio. Crafted with dedication.",
+        project_caption_foodpos: "FoodPOS System",
+        project_caption_ecommerce: "E-Commerce Platform",
+        project_caption_natural8: "Natural8 Brand",
+        project_caption_creative: "Creative Web App",
+        project_badge_live: "Live",
+        project_badge_nature: "Nature",
+        project_badge_creative: "Creative",
+    },
+    id: {
+        meta_title: "DevCraft Studio | Jasa Pembuatan Website Profesional",
+        meta_description: "Tim profesional pengembang web yang menghadirkan solusi digital berkualitas tinggi untuk bisnis Anda.",
+        og_title: "DevCraft Studio | Jasa Pembuatan Website Profesional",
+        og_description: "Solusi digital berkualitas tinggi untuk bisnis Anda.",
+        nav_services: "Layanan",
+        nav_portfolio: "Portfolio",
+        nav_process: "Proses",
+        nav_contact: "Kontak",
+        status_badge: "Menerima Proyek Baru",
+        hero_title: 'Tim Profesional untuk<br><span class="gradient-text">Solusi Digital Anda</span>',
+        hero_p: "DevCraft Studio adalah tim pengembang web berpengalaman yang berdedikasi menciptakan website dan aplikasi web berkualitas tinggi. Kami mengubah visi bisnis Anda menjadi pengalaman digital yang memukau.",
+        hero_btn_1: "Konsultasi Gratis",
+        hero_btn_2: "Lihat Portfolio",
+        services_tag: "Layanan Kami",
+        services_title: 'Solusi Lengkap untuk <span class="gradient-text">Kebutuhan Digital</span>',
+        services_p: "Dari konsep hingga deployment, tim kami menyediakan layanan end-to-end untuk memastikan kesuksesan proyek Anda.",
+        service_1_title: "Website Company Profile",
+        service_1_p: "Website profesional yang meningkatkan kredibilitas bisnis Anda dengan desain modern dan responsif.",
+        service_2_title: "E-Commerce & Toko Online",
+        service_2_p: "Platform jual-beli online lengkap dengan sistem pembayaran, manajemen produk, dan dashboard admin.",
+        service_3_title: "Web Application",
+        service_3_p: "Aplikasi web custom sesuai kebutuhan bisnis: sistem inventori, CRM, booking system, dan lainnya.",
+        service_4_title: "Optimasi & Maintenance",
+        service_4_p: "Layanan optimasi performa, SEO, dan pemeliharaan berkala untuk menjaga website tetap optimal.",
+        projects_tag: "Portfolio Unggulan",
+        projects_title: 'Karya Terbaik dari <span class="gradient-text">Studio Kami</span>',
+        projects_p: "Setiap proyek adalah cerminan dedikasi kami pada kualitas dan inovasi. Berikut adalah beberapa karya yang kami banggakan.",
+        project_foodpos_title: "FoodPOS - Sistem Kasir Restoran",
+        project_foodpos_p: "Aplikasi Point of Sale modern untuk restoran dengan fitur manajemen meja, pesanan real-time, dan laporan penjualan.",
+        project_store_title: "Toko Online - E-Commerce",
+        project_store_p: "Platform e-commerce lengkap dengan katalog produk, keranjang belanja, dan sistem checkout yang seamless.",
+        project_natural8_title: "Natural8 - Brand Website",
+        project_natural8_p: "Website company profile dengan tema natural untuk brand produk organik, menampilkan keindahan alam dan keberlanjutan.",
+        project_creative_title: "Steady Mermaid - Creative App",
+        project_creative_p: "Aplikasi web kreatif dengan interface modern dan interaktivitas yang memukau, menunjukkan kemampuan teknis tim.",
+        cta_live_demo: "Live Demo",
+        quality_title: "Standar Kualitas Kami",
+        quality_lighthouse: "Lighthouse Score",
+        quality_load: "Load Time",
+        quality_responsive: "Responsive",
+        quality_seo: "SEO Score",
+        process_tag: "Proses Kerja",
+        process_title: 'Bagaimana Kami <span class="gradient-text">Bekerja</span>',
+        process_p: "Metodologi terstruktur untuk memastikan setiap proyek berjalan lancar dan tepat waktu.",
+        process_step1_title: "Konsultasi",
+        process_step1_p: "Diskusi mendalam untuk memahami kebutuhan, tujuan, dan ekspektasi proyek Anda.",
+        process_step2_title: "Perencanaan",
+        process_step2_p: "Penyusunan wireframe, desain UI/UX, dan roadmap pengembangan yang detail.",
+        process_step3_title: "Pengembangan",
+        process_step3_p: "Proses pengembangan iteratif dengan update progress berkala kepada klien.",
+        process_step4_title: "Launch & Support",
+        process_step4_p: "Deployment ke production, training, dan dukungan pasca-launch yang berkelanjutan.",
+        contact_tag: "Hubungi Kami",
+        contact_title: 'Siap Memulai <span class="gradient-text">Proyek Anda?</span>',
+        contact_p: "Hubungi tim kami untuk konsultasi gratis. Kami siap membantu mewujudkan visi digital bisnis Anda.",
+        cta_copy_email: "Salin Email",
+        cta_chat_now: "Chat Sekarang",
+        toast_email_copied: "Email berhasil disalin!",
+        footer_text: "2025 DevCraft Studio. Crafted with dedication.",
+        project_caption_foodpos: "Sistem FoodPOS",
+        project_caption_ecommerce: "Platform E-Commerce",
+        project_caption_natural8: "Brand Natural8",
+        project_caption_creative: "Aplikasi Web Kreatif",
+        project_badge_live: "Live",
+        project_badge_nature: "Alami",
+        project_badge_creative: "Kreatif",
+    }
+};
+
+ const changeLanguage = (lang) => {
+     // Set active button
+     document.querySelectorAll('.lang-btn').forEach(btn => {
+         btn.classList.remove('active');
+         if (btn.dataset.lang === lang) {
+             btn.classList.add('active');
+         }
+     });
+
+    // Change html lang attribute
+    document.documentElement.lang = lang;
+
+     // Translate all elements with data-lang-key
+     document.querySelectorAll('[data-lang-key]').forEach(el => {
+         const key = el.dataset.langKey;
+         if (translations[lang][key]) {
+             el.innerHTML = translations[lang][key];
+         }
+     });
+
+     // Update title + meta (if present)
+     if (translations[lang].meta_title) {
+         document.title = translations[lang].meta_title;
+     }
+     const metaDesc = document.querySelector('meta[name="description"]');
+     if (metaDesc && translations[lang].meta_description) {
+         metaDesc.setAttribute('content', translations[lang].meta_description);
+     }
+     const ogTitle = document.querySelector('meta[property="og:title"]');
+     if (ogTitle && translations[lang].og_title) {
+         ogTitle.setAttribute('content', translations[lang].og_title);
+     }
+     const ogDesc = document.querySelector('meta[property="og:description"]');
+     if (ogDesc && translations[lang].og_description) {
+         ogDesc.setAttribute('content', translations[lang].og_description);
+     }
+
+     localStorage.setItem('lang', lang);
+ };
+
+ document.addEventListener('DOMContentLoaded', () => {
+     const langSwitcher = document.querySelector('.lang-switcher-float');
+     if (langSwitcher) {
+         langSwitcher.addEventListener('click', (e) => {
+             if (e.target.matches('.lang-btn')) {
+                 const lang = e.target.dataset.lang;
+                 changeLanguage(lang);
+             }
+         });
+     }
+
+     const savedLang = localStorage.getItem('lang');
+     const htmlLang = document.documentElement.lang;
+     const browserLang = (navigator.language || '').toLowerCase().startsWith('id') ? 'id' : 'en';
+     const initialLang = savedLang || htmlLang || browserLang || 'id';
+     changeLanguage(initialLang);
+ });
+</script>
 </body>
 </html>
